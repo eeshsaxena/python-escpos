@@ -62,11 +62,16 @@ changes
 - fall back to printing when the media width is ``None`` instead of crashing
 - reset ``MagicEncode`` after a font switch (``ESC M``) and a hardware initialization (``ESC @``),
   and select a code page set with ``charcode()`` again before the next text
+- keep the current code page when ``charcode()`` is given an unknown name,
+  instead of breaking every following ``text()`` call
 - fix the USB connector on FreeBSD: skip the device reset that fails there,
   and only check the kernel driver on POSIX systems
 - fix loading the ``cupsprinter``, ``lp`` and ``win32raw`` connectors
   from a configuration file
 - fix wrong font choices in the CLI
+- remove the CLI command ``fullimage`` and the options ``set --text_type``
+  and ``control --pos``, which always failed. Use ``image``,
+  ``set --bold``/``--underline`` and ``control --count``/``--tab_size``
 - fix missing spaces in the error messages of the connectors
 - route library diagnostics through ``logging`` instead of ``print``
 - only call ``logging.basicConfig()`` when ``ESCPOS_CAPABILITIES_DEBUG`` is set
